@@ -219,3 +219,14 @@ class BackupRestorePage(QWidget):
         self.progress.setVisible(busy)
         for button in (self.choose_folder_button, self.create_button, self.restore_button, self.refresh_button):
             button.setEnabled(not busy)
+
+    def closeEvent(self, event) -> None:
+        if self._worker is not None and self._worker.isRunning():
+            QMessageBox.warning(
+                self,
+                "عملیات در حال اجرا",
+                "تا پایان عملیات پشتیبان‌گیری یا بازیابی، برنامه را نبندید.",
+            )
+            event.ignore()
+            return
+        event.accept()
