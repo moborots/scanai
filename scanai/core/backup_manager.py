@@ -10,6 +10,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any
+from uuid import uuid4
 
 FORMAT_NAME = "mobo-scanai-backup"
 FORMAT_VERSION = 1
@@ -162,13 +163,15 @@ def restore_backup(
 
     safety_backup = None
     if create_safety_backup and destination.exists() and any(destination.iterdir()):
-        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
         safety_dir = destination.parent / "backups"
         safety_dir.mkdir(parents=True, exist_ok=True)
         safety_backup = create_backup(destination, safety_dir / f"pre-restore-{stamp}.zip")
 
     stage = Path(tempfile.mkdtemp(prefix=".scanai-restore-", dir=destination.parent))
-    rollback = destination.parent / f".{destination.name}.rollback"
+    # Never reuse or delete a pre-existing rollback directory: it may contain
+    # the only recoverable copy from an earlier interrupted restore.
+    rollback = destination.parent / f".{destination.name}.rollback-{uuid4().hex}"
     moved_current = False
     try:
         with zipfile.ZipFile(backup, "r") as archive:
@@ -179,8 +182,6 @@ def restore_backup(
                 with archive.open(f"app_data/{relative.as_posix()}") as src, output.open("wb") as dst:
                     shutil.copyfileobj(src, dst, CHUNK_SIZE)
 
-        if rollback.exists():
-            shutil.rmtree(rollback)
         if destination.exists():
             destination.rename(rollback)
             moved_current = True
