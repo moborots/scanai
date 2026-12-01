@@ -68,6 +68,7 @@ class BackupRestorePage(QWidget):
         self.backup_dir.mkdir(parents=True, exist_ok=True)
         self._worker: BackupWorker | None = None
         self._pending_restore: Path | None = None
+        self._restore_after_inspect: Path | None = None
         self._build_ui()
         self.refresh_backups()
 
@@ -168,8 +169,16 @@ class BackupRestorePage(QWidget):
         worker.status.connect(self.status_label.setText)
         worker.succeeded.connect(lambda result, op=operation, p=path: self._on_success(op, p, result))
         worker.failed.connect(self._on_failure)
-        worker.finished.connect(lambda: self._set_busy(False))
+        worker.finished.connect(self._on_worker_finished)
         worker.start()
+
+    def _on_worker_finished(self) -> None:
+        self._set_busy(False)
+        pending = self._restore_after_inspect
+        self._restore_after_inspect = None
+        if pending is not None:
+            # Start only after the inspection thread has fully stopped.
+            self._start_worker("restore", pending)
 
     def _on_success(self, operation: str, path: Path, result: dict) -> None:
         if operation == "create":
@@ -189,7 +198,7 @@ class BackupRestorePage(QWidget):
                 QMessageBox.StandardButton.No,
             )
             if answer == QMessageBox.StandardButton.Yes:
-                self._start_worker("restore", path)
+                self._restore_after_inspect = path
             else:
                 self.status_label.setText("بازیابی لغو شد.")
         elif operation == "restore":
