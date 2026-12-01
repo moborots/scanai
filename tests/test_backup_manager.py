@@ -47,5 +47,23 @@ class BackupRestoreTests(unittest.TestCase):
                 inspect_backup(changed)
 
 
+    def test_existing_rollback_named_folder_is_preserved(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            data = root / "data"
+            data.mkdir()
+            (data / "value.txt").write_text("old", encoding="utf-8")
+            backup = create_backup(data, root / "backup.zip")
+            reserved = root / ".data.rollback"
+            reserved.mkdir()
+            (reserved / "keep.txt").write_text("do not delete", encoding="utf-8")
+
+            (data / "value.txt").write_text("new", encoding="utf-8")
+            restore_backup(backup, data, create_safety_backup=False)
+
+            self.assertEqual((data / "value.txt").read_text(encoding="utf-8"), "old")
+            self.assertEqual((reserved / "keep.txt").read_text(encoding="utf-8"), "do not delete")
+
+
 if __name__ == "__main__":
     unittest.main()
