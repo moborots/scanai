@@ -1,0 +1,2 @@
+# scanai
+scan ai
