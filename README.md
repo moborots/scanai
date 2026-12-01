@@ -30,6 +30,17 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
+## Desktop application (initial shell)
+
+Install dependencies and launch the initial PySide6 shell:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m scanai.app
+```
+
+The first desktop milestone currently contains the Backup & Restore tab. OCR, document preview and Excel export are not implemented yet.
+
 ## Backup API
 
 ```python
