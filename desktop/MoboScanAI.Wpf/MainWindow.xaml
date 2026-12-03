@@ -1,0 +1,53 @@
+<Window x:Class="MoboScanAI.Wpf.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="MoboScanAI" Height="760" Width="1180" MinHeight="620" MinWidth="980"
+ WindowStartupLocation="CenterScreen" Background="#0B1220" Foreground="#E8EEF7"
+ FlowDirection="RightToLeft">
+ <Grid Margin="22">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Grid.Row="0" Margin="0,0,0,22">
+   <StackPanel>
+    <TextBlock Text="MoboScanAI" FontSize="30" FontWeight="Bold"/>
+    <TextBlock Text="سامانه هوشمند پردازش اسناد، چک و دست‌خط" Foreground="#9AAAC0" FontSize="14" Margin="0,5,0,0"/>
+   </StackPanel>
+   <Border DockPanel.Dock="Left" Background="#172235" CornerRadius="10" Padding="14,8" VerticalAlignment="Center">
+    <TextBlock x:Name="EngineStatus" Text="موتور: بررسی‌نشده" Foreground="#FBBF24"/>
+   </Border>
+  </DockPanel>
+  <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,18">
+   <Button Content="افزودن تصویر" Click="AddImage_Click" Margin="4" Padding="12" Background="#0F766E" Foreground="White" BorderThickness="0"/>
+   <Button Content="پیش‌پردازش تصویر" Click="Preprocess_Click" Margin="4" Padding="12" Background="#1E3A5F" Foreground="White" BorderThickness="0"/>
+   <Button Content="بررسی اتصال موتور" Click="CheckEngine_Click" Margin="4" Padding="12" Background="#1E3A5F" Foreground="White" BorderThickness="0"/>
+   <Button Content="خروجی Excel" Click="Export_Click" Margin="4" Padding="12" Background="#1E3A5F" Foreground="White" BorderThickness="0"/>
+  </UniformGrid>
+  <Grid Grid.Row="2">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="0.85*"/></Grid.ColumnDefinitions>
+   <Border Grid.Column="0" Background="#111C2E" CornerRadius="14" Padding="16" Margin="0,0,10,0">
+    <DockPanel>
+     <TextBlock DockPanel.Dock="Top" Text="پیش‌نمایش سند" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,12"/>
+     <Border Background="#0B1220" CornerRadius="8" Padding="10">
+      <Image x:Name="DocumentPreview" Stretch="Uniform"/>
+     </Border>
+    </DockPanel>
+   </Border>
+   <Border Grid.Column="1" Background="#111C2E" CornerRadius="14" Padding="16" Margin="10,0,0,0">
+    <StackPanel>
+     <TextBlock Text="اطلاعات سند" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,16"/>
+     <TextBlock Text="فایل انتخاب‌شده" Foreground="#9AAAC0"/>
+     <TextBlock x:Name="SelectedFile" Text="هنوز فایلی انتخاب نشده است" TextWrapping="Wrap" Margin="0,6,0,18"/>
+     <TextBlock Text="وضعیت پردازش" Foreground="#9AAAC0"/>
+     <TextBlock x:Name="ProcessingStatus" Text="آماده دریافت سند" TextWrapping="Wrap" Margin="0,6,0,18"/>
+     <Separator Background="#304158" Margin="0,0,0,14"/>
+     <TextBlock Text="ماژول‌های پروژه" FontWeight="SemiBold" Margin="0,0,0,8"/>
+     <TextBlock Text="• پیش‌پردازش تصویر: فعال" Margin="0,3"/>
+     <TextBlock Text="• OCR فارسی و انگلیسی: در حال توسعه" Margin="0,3"/>
+     <TextBlock Text="• استخراج فیلدهای چک: در حال توسعه" Margin="0,3"/>
+     <TextBlock Text="• تشخیص و مقایسه امضا: در حال توسعه" Margin="0,3"/>
+     <TextBlock Text="• خروجی Excel: API آماده" Margin="0,3"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <TextBlock Grid.Row="3" Text="نسخه توسعه 0.1.0  |  پردازش محلی روی دستگاه" Foreground="#71839D" Margin="0,16,0,0"/>
+ </Grid>
+</Window>
